@@ -15,7 +15,7 @@ pipeline {
         stage('Clone Repository') {
             steps {
                 git branch: 'main',
-                url: 'git@github.com:ravisharma79/E-commerce-app.git'
+                url: 'https://github.com/ravisharma79/E-commerce-app.git'
             }
         }
 
