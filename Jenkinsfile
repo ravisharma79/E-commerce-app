@@ -103,13 +103,11 @@ pipeline {
                 docker network create ${DOCKER_NETWORK}
                 """
 
-                // STOP OLD CONTAINERS
-
+                
                 sh 'docker rm -f ecommerce-api || true'
                 sh 'docker rm -f ecommerce-frontend || true'
 
-                // RUN BACKEND
-
+            
                 sh """
                 docker run -d \
                 --name ecommerce-api \
@@ -119,13 +117,12 @@ pipeline {
                 ${BACKEND_IMAGE}:latest
                 """
 
-                // RUN FRONTEND
-
+            
                 sh """
                 docker run -d \
                 --name ecommerce-frontend \
                 --network ${DOCKER_NETWORK} \
-                -p 3000:80 \
+                -p 80:80 \
                 ${FRONTEND_IMAGE}:latest
                 """
             }

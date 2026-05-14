@@ -56,7 +56,6 @@ builder.Services.AddScoped<JwtService>();
 
 var app = builder.Build();
 
-// Swagger
 app.UseSwagger();
 
 app.UseSwaggerUI();
